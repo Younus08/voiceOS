@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download My Project</title>
+  <meta name="description" content="Download the complete project package as a single ZIP file.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#">Your Brand</a>
+    <nav>
+      <a href="#whats-inside">What's inside</a>
+      <a href="#help">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h1 id="title">Your complete project package</h1>
+        <p id="subtitle" class="lead">Everything in one ZIP file, free to download. No sign-up needed.</p>
+
+        <div class="actions">
+          <a id="downloadBtn" class="btn" href="files/my-project.zip" download>Download ZIP</a>
+          <button id="copyBtn" class="btn-ghost" type="button">Copy download link</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </div>
+
+      <aside class="package" aria-label="File details">
+        <p class="size"><span id="fileSize">400</span><small>MB</small></p>
+        <dl>
+          <div><dt>File name</dt><dd id="fileName">my-project.zip</dd></div>
+          <div><dt>Version</dt><dd id="fileVersion">1.0</dd></div>
+          <div><dt>Updated</dt><dd id="fileDate">—</dd></div>
+          <div><dt>Downloads</dt><dd id="fileCount">0</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <section id="whats-inside" class="block">
+      <h2>What's inside</h2>
+      <ul id="contents"></ul>
+    </section>
+
+    <section id="help" class="block">
+      <h2>Before you download</h2>
+      <p>The file is large, so use a stable connection and keep at least 1 GB of free space. If the download stops, click the button again to restart it.</p>
+      <p>To open it, right-click the ZIP file and choose <strong>Extract all</strong> (Windows) or double-click it (Mac).</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Your Brand</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
