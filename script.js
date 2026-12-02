@@ -3,8 +3,8 @@ const CONFIG = {
   title: "Voice command execution",
   subtitle: "Everything in one ZIP file, free to download. No sign-up needed.",
   // Path or full URL to your ZIP. Large files are best hosted on a file host/CDN.
-  fileUrl: "files/project_code.zip",
-  fileName: "project_code.zip",
+  fileUrl: "https://github.com/Younus08/voiceOS/releases/download/v1.0.0/dist.zip",
+  fileName: "dist.zip",
   sizeMB: 330,
   version: "1.0",
   updated: "2026-11-26",
