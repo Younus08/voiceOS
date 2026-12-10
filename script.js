@@ -1,61 +1,36 @@
 // ===== EDIT THESE SETTINGS =====
 const CONFIG = {
   title: "Voice command execution",
-  subtitle: "Everything in one ZIP file, free to download. No sign-up needed.",
-  // Path or full URL to your ZIP. Large files are best hosted on a file host/CDN.
+  subtitle: "Get the project files in one convenient download. Free to download, no sign-up needed.",
+  // Path or full URL to the project archive.
   fileUrl: "https://github.com/Younus08/voiceOS/releases/download/v1.1.0/pakage_file_v2.7z",
-  fileName: "pakage_file_v2.7z",
-  sizeMB: 310,
-  version: "2.0",
-  updated: "2026-11-26",
-  contents: [
-    "Source files and assets",
-    "Documentation",
-    "Setup instructions (README)"
-  ]
+  fileName: "pakage_file_v2.7z"
 };
 // ================================
 
 const $ = (id) => document.getElementById(id);
-const btn = $("downloadBtn");
+const downloadBtn = $("downloadBtn");
 const status = $("status");
+const reviewDialog = $("reviewDialog");
 
-// Fill the page from CONFIG
 $("title").textContent = CONFIG.title;
 $("subtitle").textContent = CONFIG.subtitle;
-$("fileSize").textContent = CONFIG.sizeMB;
-$("fileName").textContent = CONFIG.fileName;
-$("fileVersion").textContent = CONFIG.version;
-$("fileDate").textContent = new Date(CONFIG.updated).toLocaleDateString(undefined, {
-  year: "numeric", month: "short", day: "numeric"
-});
 $("year").textContent = new Date().getFullYear();
-$("contents").innerHTML = CONFIG.contents.map((c) => `<li>${c}</li>`).join("");
 
-btn.href = CONFIG.fileUrl;
-btn.setAttribute("download", CONFIG.fileName);
+downloadBtn.href = CONFIG.fileUrl;
+downloadBtn.setAttribute("download", CONFIG.fileName);
 
-// Local download counter (per browser only, not a real global count)
-const KEY = "dl-count";
-function readCount() {
-  try { return parseInt(localStorage.getItem(KEY) || "0", 10); } catch { return 0; }
+function openReviewPrompt() {
+  if (!reviewDialog.open) reviewDialog.showModal();
 }
-function writeCount(n) {
-  try { localStorage.setItem(KEY, String(n)); } catch { /* storage unavailable */ }
-}
-$("fileCount").textContent = readCount();
 
-// Download click feedback
-btn.addEventListener("click", () => {
-  btn.classList.add("busy");
-  status.textContent = "Your download is starting. Check your browser's downloads panel.";
-  const n = readCount() + 1;
-  writeCount(n);
-  $("fileCount").textContent = n;
-  setTimeout(() => btn.classList.remove("busy"), 4000);
+downloadBtn.addEventListener("click", () => {
+  downloadBtn.classList.add("busy");
+  status.textContent = "Your download is starting. Check your browser’s downloads panel.";
+  window.setTimeout(() => downloadBtn.classList.remove("busy"), 4000);
+  openReviewPrompt();
 });
 
-// Copy direct link
 $("copyBtn").addEventListener("click", async () => {
   const link = new URL(CONFIG.fileUrl, window.location.href).href;
   try {
@@ -64,4 +39,11 @@ $("copyBtn").addEventListener("click", async () => {
   } catch {
     status.textContent = "Copy failed. Link: " + link;
   }
+  openReviewPrompt();
+});
+
+reviewDialog.querySelector(".dialog-close").addEventListener("click", () => reviewDialog.close());
+reviewDialog.querySelector("[data-dismiss]").addEventListener("click", () => reviewDialog.close());
+reviewDialog.addEventListener("click", (event) => {
+  if (event.target === reviewDialog) reviewDialog.close();
 });

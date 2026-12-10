@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Download My Project</title>
-  <meta name="description" content="Download the complete project package as a single ZIP file.">
+  <title>VoiceOS</title>
+  <meta name="description" content="Meet VoiceOS, an offline-first Windows desktop voice assistant, and explore how to use it.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
@@ -12,51 +12,94 @@
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="#">Your Brand</a>
-    <nav>
-      <a href="#whats-inside">What's inside</a>
-      <a href="#help">Help</a>
+    <a class="brand" href="#home" aria-label="VoiceOS home">VoiceOS</a>
+    <nav aria-label="Main navigation">
+      <a href="https://www.linkedin.com/in/abdul-younus/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="#faq">FAQ</a>
+      <a href="#reviews">Reviews</a>
     </nav>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-text">
-        <h1 id="title">Your complete project package</h1>
-        <p id="subtitle" class="lead">Everything in one ZIP file, free to download. No sign-up needed.</p>
+  <main id="home">
+    <section class="hero" aria-labelledby="title">
+      <p class="eyebrow"><span aria-hidden="true"></span> VoiceOS project files</p>
+      <h1 id="title">Voice command execution</h1>
+      <p id="subtitle" class="lead">Get the project files in one convenient download. Free to download, no sign-up needed.</p>
 
-        <div class="actions">
-          <a id="downloadBtn" class="btn" href="https://github.com/Younus08/voiceOS/releases/download/v1.1.0/pakage_file_v2.7z" download>Download ZIP</a>
-          <button id="copyBtn" class="btn-ghost" type="button">Copy download link</button>
-        </div>
-        <p id="status" class="status" role="status" aria-live="polite"></p>
+      <div class="actions">
+        <a id="downloadBtn" class="btn" href="https://github.com/Younus08/voiceOS/releases/download/v1.1.0/pakage_file_v2.7z" download>Download project</a>
+        <button id="copyBtn" class="btn-ghost" type="button">Copy download link</button>
       </div>
-
-      <aside class="package" aria-label="File details">
-        <p class="size"><span id="fileSize">400</span><small>MB</small></p>
-        <dl>
-          <div><dt>File name</dt><dd id="fileName">my-project.zip</dd></div>
-          <div><dt>Version</dt><dd id="fileVersion">1.0</dd></div>
-          <div><dt>Updated</dt><dd id="fileDate">—</dd></div>
-          <div><dt>Downloads</dt><dd id="fileCount">0</dd></div>
-        </dl>
-      </aside>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
     </section>
 
-    <section id="whats-inside" class="block">
-      <h2>What's inside</h2>
-      <ul id="contents"></ul>
+    <section id="distinctiveness" class="block" aria-labelledby="distinctiveness-heading">
+      <h2 id="distinctiveness-heading">Distinctiveness</h2>
+      <p><strong>Offline-first Windows desktop assistant:</strong> VoiceOS is packaged as a standalone executable and powered by local speech recognition with Vosk and Faster-Whisper, plus native Windows system automation. Control apps, system settings, media, and files hands-free without requiring Python or cloud APIs.</p>
+      <p><strong>Private by design:</strong> Voice data and commands stay on your system and are not sent to cloud services.</p>
+      <p><strong>Lightweight:</strong> Designed to use minimal CPU and memory.</p>
     </section>
 
-    <section id="help" class="block">
-      <h2>Before you download</h2>
-      <p>The file is large, so use a stable connection and keep at least 1 GB of free space. If the download stops, click the button again to restart it.</p>
-      <p>To open it, right-click the ZIP file and choose <strong>Extract all</strong> (Windows) or double-click it (Mac).</p>
+    <section id="description" class="block" aria-labelledby="description-heading">
+      <h2 id="description-heading">Description</h2>
+      <div class="command-modes">
+        <article>
+          <h3>One-Shot Commands</h3>
+          <p>Speak the wake word “Mac” and your command together in a single phrase: “Mac, open Notepad” or “Mac, volume up”.</p>
+        </article>
+        <article>
+          <h3>Two-Step Commands</h3>
+          <p>Say “Mac”, wait for “Yes boss”, then speak your command within 12 seconds: “Mac” → “Yes boss” → “Take a screenshot”.</p>
+        </article>
+        <article>
+          <h3>Interactive Prompts</h3>
+          <p>For commands like creating a file or folder, wait for the assistant to ask for the name and destination folder, then reply aloud.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq" class="block" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently asked questions</h2>
+      <details>
+        <summary>What is VoiceOS?</summary>
+        <p>VoiceOS is an offline-first Windows desktop voice assistant. The download contains the project files for you to explore.</p>
+      </details>
+      <details>
+        <summary>What format is the download?</summary>
+        <p>It’s a 7z archive. Use an archive utility that supports 7z files to extract it.</p>
+      </details>
+      <details>
+        <summary>What’s included in the package?</summary>
+        <p>It includes source files and assets, documentation, and setup instructions.</p>
+      </details>
+      <details>
+        <summary>How do I share the download?</summary>
+        <p>Choose “Copy download link” to copy the direct project download link.</p>
+      </details>
+    </section>
+
+    <section id="reviews" class="block review-section" aria-labelledby="reviews-heading">
+      <h2 id="reviews-heading">Have a moment?</h2>
+      <p>Your feedback helps improve this project. Share a quick review when you’re ready.</p>
+      <a class="review-link" href="https://tally.so/r/5Xzy5Z" target="_blank" rel="noopener noreferrer">Leave a review <span aria-hidden="true">↗</span></a>
     </section>
   </main>
 
+  <dialog id="reviewDialog" aria-labelledby="reviewDialogTitle" aria-describedby="reviewDialogText">
+    <div class="dialog-content">
+      <button class="dialog-close" type="button" aria-label="Close review prompt">×</button>
+      <p class="eyebrow"><span aria-hidden="true"></span> Thanks for checking out VoiceOS</p>
+      <h2 id="reviewDialogTitle">Could you share a quick review?</h2>
+      <p id="reviewDialogText">Your feedback helps make the project better. It only takes a moment.</p>
+      <div class="dialog-actions">
+        <a class="btn" href="https://tally.so/r/5Xzy5Z" target="_blank" rel="noopener noreferrer">Leave a review</a>
+        <button class="btn-ghost" type="button" data-dismiss>Maybe later</button>
+      </div>
+    </div>
+  </dialog>
+
   <footer>
-    <p>&copy; <span id="year"></span> Your Brand</p>
+    <p>&copy; <span id="year"></span> VoiceOS</p>
   </footer>
 
   <script src="script.js"></script>
