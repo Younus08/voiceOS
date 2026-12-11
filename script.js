@@ -114,12 +114,17 @@ function maskEmail(value) {
   return `${username.slice(0, Math.min(3, username.length))}***@${domain}`;
 }
 
+function formatReviewEmail(review) {
+  const email = review.email.trim();
+  return review.showFullEmail && email ? email : maskEmail(email);
+}
+
 function createReviewCard(review) {
   const card = document.createElement("article");
   card.className = "review-card";
   card.tabIndex = 0;
   card.setAttribute("role", "button");
-  card.setAttribute("aria-label", `Read full review by ${maskEmail(review.email)}`);
+  card.setAttribute("aria-label", `Read full review by ${formatReviewEmail(review)}`);
   card.review = review;
 
   const header = document.createElement("div");
@@ -141,7 +146,7 @@ function createReviewCard(review) {
 
   const author = document.createElement("span");
   author.className = "review-author";
-  author.textContent = maskEmail(review.email);
+  author.textContent = formatReviewEmail(review);
 
   const feedback = document.createElement("p");
   feedback.className = "review-feedback";
@@ -174,7 +179,7 @@ function openReviewDetail(review) {
   reviewDetailStars.textContent = `${"★".repeat(review.stars)}${"☆".repeat(5 - review.stars)}`;
   reviewDetailStars.setAttribute("aria-label", `${review.stars} out of 5 stars`);
   reviewDetailStars.setAttribute("role", "img");
-  reviewDetailAuthor.textContent = maskEmail(review.email);
+  reviewDetailAuthor.textContent = formatReviewEmail(review);
   reviewDetailPinned.hidden = !review.pinned;
   reviewDetailText.textContent = review.feedback;
   reviewDetailDialog.showModal();
@@ -224,6 +229,7 @@ async function loadReviews() {
       columns[header] = headers.indexOf(header);
       if (columns[header] === -1) throw new Error(`Missing CSV column: ${header}`);
     }
+    columns["show full email"] = headers.indexOf("show full email");
 
     const reviews = rows
       .map((values, index) => {
@@ -233,6 +239,8 @@ async function loadReviews() {
         return {
           approved: get("approved").toLowerCase() === "true",
           email: get("email id"),
+          showFullEmail: columns["show full email"] !== -1 &&
+            (values[columns["show full email"]] || "").trim().toLowerCase() === "true",
           feedback: get("feedback"),
           stars,
           pinned: get("pinned").toLowerCase() === "true",
