@@ -19,6 +19,13 @@ const reviewAverage = $("reviewAverage");
 const reviewCount = $("reviewCount");
 const reviewStatus = $("reviewStatus");
 const reviewList = $("reviewList");
+const reviewPrevious = $("reviewPrevious");
+const reviewNext = $("reviewNext");
+const reviewDetailDialog = $("reviewDetailDialog");
+const reviewDetailStars = $("reviewDetailStars");
+const reviewDetailAuthor = $("reviewDetailAuthor");
+const reviewDetailPinned = $("reviewDetailPinned");
+const reviewDetailText = $("reviewDetailText");
 
 $("title").textContent = CONFIG.title;
 $("subtitle").textContent = CONFIG.subtitle;
@@ -110,6 +117,10 @@ function maskEmail(value) {
 function createReviewCard(review) {
   const card = document.createElement("article");
   card.className = "review-card";
+  card.tabIndex = 0;
+  card.setAttribute("role", "button");
+  card.setAttribute("aria-label", `Read full review by ${maskEmail(review.email)}`);
+  card.review = review;
 
   const header = document.createElement("div");
   header.className = "review-card-header";
@@ -136,9 +147,65 @@ function createReviewCard(review) {
   feedback.className = "review-feedback";
   feedback.textContent = review.feedback;
 
-  card.append(header, author, feedback);
+  const readMore = document.createElement("span");
+  readMore.className = "review-read-more";
+  readMore.textContent = "Read more";
+
+  card.append(header, author, feedback, readMore);
   return card;
 }
+
+function updateReviewNavigation() {
+  const maxScroll = reviewList.scrollWidth - reviewList.clientWidth;
+  reviewPrevious.disabled = maxScroll <= 1 || reviewList.scrollLeft <= 1;
+  reviewNext.disabled = maxScroll <= 1 || reviewList.scrollLeft >= maxScroll - 1;
+}
+
+function updateReadMoreCues() {
+  reviewList.querySelectorAll(".review-card").forEach((card) => {
+    const feedback = card.querySelector(".review-feedback");
+    const readMore = card.querySelector(".review-read-more");
+    const isLong = card.review.feedback.length > 120 || feedback.scrollHeight > feedback.clientHeight + 1;
+    readMore.style.display = isLong ? "block" : "none";
+  });
+}
+
+function openReviewDetail(review) {
+  reviewDetailStars.textContent = `${"★".repeat(review.stars)}${"☆".repeat(5 - review.stars)}`;
+  reviewDetailStars.setAttribute("aria-label", `${review.stars} out of 5 stars`);
+  reviewDetailStars.setAttribute("role", "img");
+  reviewDetailAuthor.textContent = maskEmail(review.email);
+  reviewDetailPinned.hidden = !review.pinned;
+  reviewDetailText.textContent = review.feedback;
+  reviewDetailDialog.showModal();
+}
+
+reviewPrevious.addEventListener("click", () => {
+  reviewList.scrollBy({ left: -reviewList.clientWidth, behavior: "smooth" });
+});
+reviewNext.addEventListener("click", () => {
+  reviewList.scrollBy({ left: reviewList.clientWidth, behavior: "smooth" });
+});
+reviewList.addEventListener("scroll", updateReviewNavigation, { passive: true });
+window.addEventListener("resize", () => {
+  updateReadMoreCues();
+  updateReviewNavigation();
+});
+reviewList.addEventListener("click", (event) => {
+  const card = event.target.closest(".review-card");
+  if (card) openReviewDetail(card.review);
+});
+reviewList.addEventListener("keydown", (event) => {
+  const card = event.target.closest(".review-card");
+  if (card && (event.key === "Enter" || event.key === " ")) {
+    event.preventDefault();
+    openReviewDetail(card.review);
+  }
+});
+reviewDetailDialog.querySelector(".dialog-close").addEventListener("click", () => reviewDetailDialog.close());
+reviewDetailDialog.addEventListener("click", (event) => {
+  if (event.target === reviewDetailDialog) reviewDetailDialog.close();
+});
 
 async function loadReviews() {
   try {
@@ -192,6 +259,8 @@ async function loadReviews() {
       : "— ★";
     reviewCount.textContent = `Based on ${reviews.length} review${reviews.length === 1 ? "" : "s"}`;
     reviewList.replaceChildren(...reviews.map(createReviewCard));
+    updateReadMoreCues();
+    updateReviewNavigation();
     reviewStatus.textContent = reviews.length ? "" : "No approved reviews yet. Check back soon.";
   } catch (error) {
     console.error("Could not load reviews:", error);
